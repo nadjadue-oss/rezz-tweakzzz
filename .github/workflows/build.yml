@@ -1,21 +1,49 @@
-name: Build Rezz Tweaks
-on:
-  workflow_dispatch:
-  push:
-    branches: [main]
-jobs:
-  build:
-    runs-on: windows-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - run: npm install --no-audit --no-fund
-      - run: npm test
-      - run: npm run dist
-      - uses: actions/upload-artifact@v4
-        with:
-          name: Rezz-Tweaks-Windows
-          path: |
-            dist/*.exe
+{
+  "name": "rezz-tweaks",
+  "productName": "Rezz Tweaks",
+  "version": "1.0.0",
+  "description": "Windows gaming optimizer: better FPS, less input delay, one-click Apply All with full undo.",
+  "main": "main.js",
+  "author": "Rezz",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "demo": "electron . --demo",
+    "test": "node test/engine.test.js",
+    "dist": "electron-builder --win"
+  },
+  "devDependencies": {
+    "electron": "^38.1.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "com.rezztweaks.app",
+    "productName": "Rezz Tweaks",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*",
+      "renderer/**/*",
+      "build/**/*"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "build/icon.png",
+      "requestedExecutionLevel": "requireAdministrator"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "Rezz-Tweaks-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "Rezz-Tweaks-Portable-${version}.${ext}"
+    }
+  }
+}
