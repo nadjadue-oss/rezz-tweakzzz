@@ -1,0 +1,46 @@
+{
+  "name": "rezz-tweaks",
+  "productName": "Rezz Tweaks",
+  "version": "1.0.0",
+  "description": "Windows gaming optimizer: better FPS, less input delay, one-click Apply All with full undo.",
+  "main": "main.js",
+  "author": "Rezz",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "demo": "electron . --demo",
+    "test": "node test/engine.test.js",
+    "dist": "electron-builder --win"
+  },
+  "devDependencies": {
+    "electron": "^38.1.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "com.rezztweaks.app",
+    "productName": "Rezz Tweaks",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*",
+      "renderer/**/*",
+      "build/**/*"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "build/icon.png",
+      "requestedExecutionLevel": "requireAdministrator"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "artifactName": "Rezz-Tweaks-${version}-${target}.${ext}"
+  }
+}

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rezz Tweaks</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand drag">
+        <div class="logo" id="logo"></div>
+        <div class="brand-text">
+          <strong>Rezz Tweaks</strong>
+          <span id="version">v1.0.0</span>
+        </div>
+      </div>
+      <nav class="nav" id="nav"></nav>
+      <div class="side-foot">
+        <div class="pill" id="adminPill"></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="dragbar drag"></div>
+      <div class="banners" id="banners"></div>
+      <div class="scroll" id="scroll">
+        <section class="page" id="page-optimize"></section>
+        <section class="page" id="page-pc" hidden></section>
+        <section class="page" id="page-activity" hidden></section>
+        <section class="page" id="page-settings" hidden></section>
+      </div>
+    </main>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toasts" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
