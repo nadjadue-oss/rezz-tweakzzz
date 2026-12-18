@@ -39,8 +39,11 @@
     },
     "nsis": {
       "oneClick": false,
-      "allowToChangeInstallationDirectory": true
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "Rezz-Tweaks-Setup-${version}.${ext}"
     },
-    "artifactName": "Rezz-Tweaks-${version}-${target}.${ext}"
+    "portable": {
+      "artifactName": "Rezz-Tweaks-Portable-${version}.${ext}"
+    }
   }
 }
